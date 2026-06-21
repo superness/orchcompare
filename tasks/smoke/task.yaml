@@ -1,0 +1,13 @@
+id: smoke
+title: Hello smoke test
+prompt: |
+  Create a file named `hello.py` in the current working directory.
+  When run with `python hello.py`, it must print exactly the single
+  token `ORCHCOMPARE_OK` (followed by a newline) to standard output and
+  nothing else. The file must also be importable as a module without
+  printing anything at import time is NOT required — printing on run is
+  what matters. Place `hello.py` directly in the current working directory.
+category: codegen
+difficulty: easy
+timeout_s: 120
+tags: [smoke, codegen, easy]

@@ -1,0 +1,20 @@
+id: fizzbuzz
+title: FizzBuzz list
+prompt: |
+  Create a file named `fizzbuzz.py` in the current working directory that
+  defines a function `fizzbuzz(n)`.
+
+  `fizzbuzz(n)` must return a Python list of length `n` covering the numbers
+  1 through n (inclusive). For each number i:
+    - if i is divisible by both 3 and 5, the element is the string "FizzBuzz"
+    - else if i is divisible by 3, the element is the string "Fizz"
+    - else if i is divisible by 5, the element is the string "Buzz"
+    - otherwise the element is the integer i (an int, not a string)
+
+  Example: fizzbuzz(5) returns [1, 2, "Fizz", 4, "Buzz"].
+  For n <= 0 return an empty list. Place `fizzbuzz.py` directly in the
+  current working directory.
+category: codegen
+difficulty: easy
+timeout_s: 180
+tags: [fizzbuzz, codegen, easy]

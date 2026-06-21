@@ -1,0 +1,32 @@
+id: mini_calculator
+title: Arithmetic parser + evaluator
+prompt: |
+  Build a small arithmetic expression engine, split across at least two Python
+  modules in the current working directory (for example, one module for
+  tokenizing/parsing and one for evaluation).
+
+  Expose a single public function `evaluate(expr)` that callers can import via:
+
+      from calc import evaluate
+
+  So there must be a module `calc.py` in the current working directory that
+  provides `evaluate`, delegating to your other module(s).
+
+  `evaluate(expr)` takes a string containing an arithmetic expression and
+  returns its numeric value. It must support:
+    - integer and decimal literals (e.g. 3, 3.5)
+    - the binary operators + - * /
+    - correct operator precedence (* and / bind tighter than + and -)
+    - left-to-right associativity for operators of equal precedence
+    - parentheses for grouping
+    - arbitrary surrounding/embedded whitespace
+
+  Examples: evaluate("1 + 2 * 3") == 7 ; evaluate("(1 + 2) * 3") == 9 ;
+  evaluate("10 / 4") == 2.5 ; evaluate("2 * 3 + 4 * 5") == 26.
+
+  Do NOT use Python's `eval`/`exec` or any expression-evaluation library;
+  implement the parsing/evaluation yourself.
+category: multifile_feature
+difficulty: hard
+timeout_s: 480
+tags: [calculator, parser, multifile, hard]

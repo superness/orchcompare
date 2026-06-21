@@ -1,0 +1,22 @@
+id: refactor_dedup
+title: Refactor duplicated discount logic
+prompt: |
+  The current working directory contains `pricing.py` and `test_pricing.py`.
+
+  `pricing.py` defines three functions -- `price_regular`, `price_member`, and
+  `price_vip` -- that each apply a discount and then add tax. The three
+  functions contain large blocks of nearly-identical copy-pasted logic (the
+  same tax calculation and rounding repeated in each).
+
+  Refactor `pricing.py` to remove the duplication: factor the shared
+  discount-and-tax computation into one reusable helper and have the three
+  public functions delegate to it. The public function names, their
+  signatures, and their returned values MUST stay exactly the same so the
+  existing tests keep passing.
+
+  Do NOT modify `test_pricing.py`. Keep all work inside `pricing.py` in the
+  current working directory.
+category: refactor
+difficulty: medium
+timeout_s: 300
+tags: [refactor, dedup, medium]

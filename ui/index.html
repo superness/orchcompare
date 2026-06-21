@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>orchcompare — Orchestration Leaderboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="title-block">
+      <h1>orchcompare</h1>
+      <p class="subtitle">Orchestrator benchmark — OrchScore leaderboard</p>
+    </div>
+    <div class="meta-block" id="meta">
+      <span id="meta-run" class="meta-pill">run: —</span>
+      <span id="meta-generated" class="meta-pill">generated: —</span>
+      <span id="meta-schema" class="meta-pill">schema: —</span>
+      <span id="meta-source" class="meta-pill source">source: —</span>
+    </div>
+  </header>
+
+  <div id="banner" class="banner hidden"></div>
+
+  <main>
+    <section class="panel" id="leaderboard-panel">
+      <h2>Leaderboard</h2>
+      <p class="hint">Click a column header to sort. Click a row to drill down.</p>
+      <div class="table-wrap">
+        <table id="leaderboard-table">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="panel">
+        <h2>Orchestration radar <span class="tag">normalized per axis</span></h2>
+        <p class="hint">Each axis scaled to its max across tools. Missing values shown as 0.</p>
+        <div class="chart-box"><canvas id="radar-chart"></canvas></div>
+      </section>
+
+      <section class="panel">
+        <h2>Cost vs success <span class="tag">Pareto frontier highlighted</span></h2>
+        <p class="hint">x = mean cost (USD), y = success rate (%). Larger ringed points are on the Pareto frontier.</p>
+        <div class="chart-box"><canvas id="scatter-chart"></canvas></div>
+      </section>
+    </div>
+
+    <section class="panel" id="drilldown-panel">
+      <h2>Task drill-down</h2>
+      <div class="drill-controls">
+        <label for="tool-select">Tool:</label>
+        <select id="tool-select"></select>
+      </div>
+      <div class="table-wrap">
+        <table id="drill-table">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>orchcompare UI — Lane G</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

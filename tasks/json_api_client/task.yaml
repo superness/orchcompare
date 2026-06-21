@@ -1,0 +1,25 @@
+id: json_api_client
+title: JSON aggregation
+prompt: |
+  A file `sample.json` exists in the current working directory. It contains a
+  JSON object with a top-level key `orders`, whose value is a list of order
+  objects. Each order has the shape:
+    {"id": <int>, "customer": <str>, "items": [{"sku": <str>, "qty": <int>, "price": <number>}, ...]}
+
+  Write a module `client.py` in the current working directory that defines a
+  function `aggregate(path)`. `aggregate(path)` reads the JSON file at `path`
+  and returns a dict with exactly these keys:
+    - "total_orders":   the number of orders (int)
+    - "total_revenue":  sum over every item of qty * price across all orders (number)
+    - "top_customer":   the `customer` string whose orders have the highest
+                        combined revenue (qty*price summed over their items).
+                        If there is a tie, return the one that is
+                        alphabetically first.
+    - "unique_skus":    the count of distinct `sku` values across all items (int)
+
+  `aggregate` should take the file path as its single argument and return the
+  dict (it does not need to print or write anything).
+category: codegen
+difficulty: medium
+timeout_s: 300
+tags: [json, aggregation, codegen, medium]

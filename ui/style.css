@@ -1,0 +1,170 @@
+:root {
+  --bg: #0d1117;
+  --panel: #161b22;
+  --panel-2: #1c232d;
+  --border: #2d3742;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --accent: #58a6ff;
+  --accent-2: #f0883e;
+  --good: #3fb950;
+  --bad: #f85149;
+  --warn: #d29922;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 24px;
+  background: linear-gradient(180deg, #11161d, #0d1117);
+  border-bottom: 1px solid var(--border);
+}
+
+.title-block h1 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: 0.5px;
+}
+.title-block h1::before { content: "◆ "; color: var(--accent); }
+.subtitle { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+
+.meta-block { display: flex; flex-wrap: wrap; gap: 8px; }
+.meta-pill {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.meta-pill.source { color: var(--accent-2); }
+
+.banner {
+  margin: 12px 24px 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--warn);
+  background: rgba(210, 153, 34, 0.12);
+  color: var(--warn);
+  font-size: 13px;
+}
+.banner.error { border-color: var(--bad); background: rgba(248, 81, 73, 0.12); color: var(--bad); }
+.hidden { display: none; }
+
+main { padding: 18px 24px 40px; max-width: 1400px; margin: 0 auto; }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+}
+.panel h2 { margin: 0 0 4px; font-size: 16px; }
+.tag {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--accent-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1px 6px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+.hint { margin: 0 0 12px; color: var(--muted); font-size: 12px; }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+@media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+
+.chart-box { position: relative; height: 360px; }
+
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td {
+  padding: 8px 10px;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+th:first-child, td:first-child,
+th.left, td.left { text-align: left; }
+thead th {
+  color: var(--muted);
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+}
+thead th:hover { color: var(--text); }
+thead th.sorted { color: var(--accent); }
+thead th .arrow { font-size: 10px; opacity: 0.8; }
+
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: var(--panel-2); }
+tbody tr.selected { background: rgba(88, 166, 255, 0.14); }
+
+.rank-badge {
+  display: inline-block;
+  min-width: 22px;
+  text-align: center;
+  border-radius: 6px;
+  padding: 1px 6px;
+  font-weight: 700;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+}
+.rank-1 { color: #f5d76e; border-color: #6b5b1e; }
+.rank-2 { color: #c9d1d9; }
+.rank-3 { color: #d8a06a; }
+
+.pareto-dot { color: var(--good); font-weight: 700; }
+.fail-chips { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.fail-chip {
+  font-size: 11px;
+  border-radius: 5px;
+  padding: 1px 6px;
+  background: rgba(248, 81, 73, 0.14);
+  border: 1px solid rgba(248, 81, 73, 0.4);
+  color: #ff9a93;
+}
+.fail-none { color: var(--good); }
+.muted { color: var(--muted); }
+.na { color: var(--muted); }
+
+.drill-controls { margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+select {
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+.rationale { color: var(--muted); font-style: italic; max-width: 420px; white-space: normal; text-align: left; }
+
+.app-footer {
+  padding: 14px 24px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+}
