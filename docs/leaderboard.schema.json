@@ -1,0 +1,98 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "orchcompare leaderboard.json — FROZEN CONTRACT v1.0.0",
+  "description": "Output of report/aggregate.py, consumed by ui/. Lanes F (aggregation) and G (UI) build against THIS shape. Do not change field names without bumping schema_version and updating both lanes.",
+  "type": "object",
+  "required": ["schema_version", "generated_at", "run_id", "tools", "tasks", "matrix"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "generated_at": {"type": "string"},
+    "run_id": {"type": "string"},
+    "weights": {
+      "type": "object",
+      "description": "OrchScore component weights actually used.",
+      "properties": {
+        "success": {"type": "number"},
+        "cost_efficiency": {"type": "number"},
+        "latency": {"type": "number"},
+        "orchestration": {"type": "number"}
+      }
+    },
+    "tools": {
+      "type": "array",
+      "description": "One ranked entry per tool. Sorted by orch_score desc.",
+      "items": {
+        "type": "object",
+        "required": ["tool", "orch_score", "success_rate", "trials"],
+        "properties": {
+          "tool": {"type": "string"},
+          "tool_version": {"type": "string"},
+          "model_reported": {"type": "string"},
+          "orch_score": {"type": "number", "description": "0-100 composite"},
+          "rank": {"type": "integer"},
+          "trials": {"type": "integer", "description": "total cells run for this tool"},
+          "success_rate": {"type": "number", "description": "0-1 fraction verifier_pass"},
+          "success_rate_stdev": {"type": "number"},
+          "judge_mean": {"type": ["number", "null"]},
+          "cost_usd_mean": {"type": ["number", "null"]},
+          "cost_usd_total": {"type": ["number", "null"]},
+          "success_per_dollar": {"type": ["number", "null"]},
+          "cost_per_success": {"type": ["number", "null"]},
+          "wall_clock_s_mean": {"type": ["number", "null"]},
+          "wall_clock_s_median": {"type": ["number", "null"]},
+          "ttfa_s_mean": {"type": ["number", "null"]},
+          "orchestration": {
+            "type": "object",
+            "description": "Radar-chart profile (means; null = N/A for this tool).",
+            "properties": {
+              "subagents_spawned": {"type": ["number", "null"]},
+              "max_depth": {"type": ["number", "null"]},
+              "parallel_peak": {"type": ["number", "null"]},
+              "tool_calls": {"type": ["number", "null"]},
+              "retries": {"type": ["number", "null"]}
+            }
+          },
+          "failure_breakdown": {
+            "type": "object",
+            "description": "failure_class -> count",
+            "additionalProperties": {"type": "integer"}
+          },
+          "on_pareto_frontier": {"type": "boolean"}
+        }
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "description": "Task catalogue for drill-down.",
+      "items": {
+        "type": "object",
+        "required": ["task_id", "category"],
+        "properties": {
+          "task_id": {"type": "string"},
+          "title": {"type": "string"},
+          "category": {"type": "string"},
+          "difficulty": {"type": "string"}
+        }
+      }
+    },
+    "matrix": {
+      "type": "array",
+      "description": "Per tool x task aggregate cells (across trials) for drill-down + scatter.",
+      "items": {
+        "type": "object",
+        "required": ["tool", "task_id", "success_rate"],
+        "properties": {
+          "tool": {"type": "string"},
+          "task_id": {"type": "string"},
+          "trials": {"type": "integer"},
+          "success_rate": {"type": "number"},
+          "judge_mean": {"type": ["number", "null"]},
+          "cost_usd_mean": {"type": ["number", "null"]},
+          "wall_clock_s_mean": {"type": ["number", "null"]},
+          "failure_breakdown": {"type": "object", "additionalProperties": {"type": "integer"}},
+          "sample_rationale": {"type": "string", "description": "one judge rationale for the drill-down"}
+        }
+      }
+    }
+  }
+}

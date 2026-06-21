@@ -1,0 +1,48 @@
+# orchcompare benchmark configuration.
+# The runner builds the (tool x task x trial) matrix from this file.
+
+run:
+  trials: 3                 # repeat each tool x task N times for variance
+  max_concurrency: 4        # cells run in parallel (bounded)
+  default_timeout_s: 480    # aggressive 8-min per-cell wall-clock budget
+  results_root: results     # results/<run_id>/...
+  keep_sandbox_on_success: false
+  keep_sandbox_on_failure: true
+
+# Which tools to benchmark. `enabled: false` skips without deleting config.
+tools:
+  - name: claude
+    adapter: adapters.claude_superpowers:ClaudeSuperpowersAdapter
+    enabled: true
+    options:
+      model: claude-sonnet-4-6
+      permission_mode: bypassPermissions
+
+  - name: localllm-abuddi
+    adapter: adapters.localllm_abuddi:LocalLLMAbuddiAdapter
+    enabled: true
+    options:
+      base_url: http://localhost:8000
+      model: deepseek-chat
+
+  - name: openhands
+    adapter: adapters.openhands:OpenHandsAdapter
+    enabled: false            # flip on once OpenHands is installed locally
+    options:
+      model: deepseek-chat
+
+# Which tasks to run. Empty list = all tasks discovered under tasks/.
+tasks: []
+
+# LLM judge: fixed model across all tools, blind to which tool produced output.
+judge:
+  enabled: true
+  model: claude-sonnet-4-6
+  invoke: claude_cli        # claude_cli | anthropic_api
+
+# OrchScore composite weights (normalized internally; need not sum to 1).
+weights:
+  success: 0.45
+  cost_efficiency: 0.20
+  latency: 0.15
+  orchestration: 0.20
