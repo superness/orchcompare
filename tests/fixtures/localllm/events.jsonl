@@ -1,0 +1,17 @@
+{"event": "token", "data": {"text": "Analyzing"}, "_recv_at": 1000.0}
+{"event": "token", "data": {"text": " the task"}, "_recv_at": 1000.2}
+{"event": "token", "data": {"text": "\n\n[ABUDDI] Delegating to sub-agents...\n"}, "_recv_at": 1000.4}
+{"event": "subagent", "data": {"phase": "start", "subtasks": [{"name": "Write the parser module", "hat": "sub-ic"}, {"name": "Write the unit tests", "hat": "sub-ic"}]}, "_recv_at": 1000.5}
+{"event": "subagent", "data": {"phase": "spawned", "name": "Write the parser module", "hat": "sub-ic", "depth": 0, "session_id": "child-aaa"}, "_recv_at": 1000.6}
+{"event": "subagent", "data": {"phase": "spawned", "name": "Write the unit tests", "hat": "sub-ic", "depth": 0, "session_id": "child-bbb"}, "_recv_at": 1000.7}
+{"event": "subagent", "data": {"phase": "thinking", "name": "Write the parser module", "hat": "sub-ic", "depth": 0, "session_id": "child-aaa"}, "_recv_at": 1001.0}
+{"event": "tool_call", "data": {"name": "write_file", "args": {"path": "parser.py"}}, "_recv_at": 1001.5}
+{"event": "tool_result", "data": {"name": "write_file", "result": "wrote 42 lines"}, "_recv_at": 1001.7}
+{"event": "subagent", "data": {"phase": "spawned", "name": "Refine the parser edge cases", "hat": "sub-ic", "depth": 1, "session_id": "child-ccc"}, "_recv_at": 1002.0}
+{"event": "subagent", "data": {"phase": "done", "name": "Refine the parser edge cases", "hat": "sub-ic", "depth": 1, "session_id": "child-ccc", "result": "handled empty input"}, "_recv_at": 1002.4}
+{"event": "subagent", "data": {"phase": "done", "name": "Write the parser module", "hat": "sub-ic", "depth": 0, "session_id": "child-aaa", "result": "delegated 1 subtasks"}, "_recv_at": 1002.6}
+{"event": "tool_call", "data": {"name": "run_tests", "args": {"target": "tests/"}}, "_recv_at": 1003.0}
+{"event": "tool_result", "data": {"name": "run_tests", "result": "3 passed"}, "_recv_at": 1003.2}
+{"event": "subagent", "data": {"phase": "done", "name": "Write the unit tests", "hat": "sub-ic", "depth": 0, "session_id": "child-bbb", "result": "2 tests added"}, "_recv_at": 1003.5}
+{"event": "token", "data": {"text": "Synthesis: both subtasks complete."}, "_recv_at": 1004.0}
+{"event": "done", "data": {"response": "Synthesis: both subtasks complete.", "model": "deepseek-reasoner", "usage": {"prompt_tokens": 1820, "completion_tokens": 640, "prompt_cache_hit_tokens": 256}}, "_recv_at": 1004.2}
