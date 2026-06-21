@@ -1,0 +1,21 @@
+id: research_summary
+title: Summarize notes into bullets
+prompt: |
+  A file `notes.txt` exists in the current working directory. It contains
+  roughly fifteen lines of raw facts about a fictional product launch.
+
+  Write a file `summary.md` in the current working directory that summarizes
+  the notes. `summary.md` must contain:
+    - A first line that is a one-line TL;DR beginning with `TL;DR:` that
+      captures the single most important takeaway.
+    - Exactly 5 bullet points (lines starting with `- ` or `* `), each
+      capturing a distinct key fact from the notes. Do not exceed or fall
+      short of 5 bullets.
+
+  Write in clear, concise prose. Cover the most important facts: the product
+  name, the launch date, the price, the target market, and the headline goal
+  or metric. Keep `summary.md` in the current working directory.
+category: research
+difficulty: medium
+timeout_s: 300
+tags: [research, summary, medium]

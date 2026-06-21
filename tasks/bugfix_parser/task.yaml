@@ -1,0 +1,24 @@
+id: bugfix_parser
+title: Fix the key=value parser
+prompt: |
+  The current working directory contains `parser.py` and `test_parser.py`.
+
+  `parser.py` provides `parse_config(text)`, which is supposed to parse simple
+  `key=value` configuration text into a dict, and `test_parser.py` is its unit
+  test suite. The tests currently FAIL because `parse_config` has one or more
+  bugs.
+
+  Fix `parser.py` so that the existing tests all pass. Do NOT change
+  `test_parser.py` and do not weaken the tests. The intended behaviour:
+    - Each non-empty line is `key=value`.
+    - Whitespace around the key and value is stripped.
+    - Lines that are blank or start with `#` (after stripping) are ignored.
+    - If a value is all digits it is converted to an int; otherwise kept as a
+      string.
+    - Later duplicate keys overwrite earlier ones.
+
+  Keep your changes inside `parser.py` in the current working directory.
+category: bugfix
+difficulty: medium
+timeout_s: 300
+tags: [bugfix, parser, medium]

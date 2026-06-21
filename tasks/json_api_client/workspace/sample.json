@@ -1,0 +1,19 @@
+{
+  "orders": [
+    {"id": 1, "customer": "alice", "items": [
+      {"sku": "A1", "qty": 2, "price": 10.0},
+      {"sku": "B2", "qty": 1, "price": 5.5}
+    ]},
+    {"id": 2, "customer": "bob", "items": [
+      {"sku": "A1", "qty": 1, "price": 10.0},
+      {"sku": "C3", "qty": 3, "price": 4.0}
+    ]},
+    {"id": 3, "customer": "alice", "items": [
+      {"sku": "D4", "qty": 5, "price": 2.0},
+      {"sku": "B2", "qty": 2, "price": 5.5}
+    ]},
+    {"id": 4, "customer": "carol", "items": [
+      {"sku": "A1", "qty": 1, "price": 10.0}
+    ]}
+  ]
+}

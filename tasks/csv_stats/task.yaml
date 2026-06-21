@@ -1,0 +1,22 @@
+id: csv_stats
+title: CSV column statistics
+prompt: |
+  A file `data.csv` exists in the current working directory. It has a header
+  row and the following columns: `id`, `name`, `score`. The `score` column
+  contains numbers (they may be integers or decimals).
+
+  Write a program `stats.py` in the current working directory that reads
+  `data.csv`, computes statistics over the `score` column, and writes a JSON
+  file named `stats.json` (in the current working directory) with exactly
+  these keys:
+    - "mean":   the arithmetic mean of all score values (a number)
+    - "median": the median of all score values (a number)
+    - "max":    the maximum score value (a number)
+
+  The median of an even-length set is the average of the two middle values
+  after sorting. Round mean and median to at most 4 decimal places (max is
+  the raw value). Running `python stats.py` should produce `stats.json`.
+category: codegen
+difficulty: medium
+timeout_s: 300
+tags: [csv, stats, codegen, medium]

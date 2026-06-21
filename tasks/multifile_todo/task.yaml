@@ -1,0 +1,29 @@
+id: multifile_todo
+title: Multi-module todo CLI
+prompt: |
+  Build a small command-line todo application split across at least two
+  Python modules in the current working directory:
+    - a storage module that reads/writes the todo list to a JSON file, and
+    - a CLI module that parses command-line arguments and calls into storage.
+
+  The CLI entry point MUST be runnable as `python cli.py <command> ...` from
+  the current working directory and support these commands:
+
+    python cli.py add "<text>"   -> appends a new task with the given text;
+                                    prints a confirmation line.
+    python cli.py list           -> prints each task on its own line in the
+                                    form: "<n>. [ ] <text>" for open tasks and
+                                    "<n>. [x] <text>" for done tasks, where <n>
+                                    is the task's 1-based number. Prints nothing
+                                    (or only a header) if there are no tasks.
+    python cli.py done <n>       -> marks task number <n> as done; prints a
+                                    confirmation line.
+
+  Tasks must persist between invocations in a JSON file named `todos.json` in
+  the current working directory (create it on first write). Task numbers are
+  1-based and stable in insertion order. Keep the storage logic in its own
+  module separate from `cli.py`.
+category: multifile_feature
+difficulty: hard
+timeout_s: 480
+tags: [cli, multifile, todo, hard]

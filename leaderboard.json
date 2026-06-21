@@ -1,0 +1,144 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-06-21T02:45:22.908795+00:00",
+  "run_id": "run-test-001",
+  "weights": {
+    "success": 0.45,
+    "cost_efficiency": 0.2,
+    "latency": 0.15,
+    "orchestration": 0.2
+  },
+  "tools": [
+    {
+      "tool": "toolA",
+      "tool_version": "1.0",
+      "model_reported": "claude-sonnet-4-6",
+      "trials": 4,
+      "success_rate": 0.75,
+      "success_rate_stdev": 0.25,
+      "judge_mean": 3.75,
+      "cost_usd_mean": 0.15,
+      "cost_usd_total": 0.6,
+      "success_per_dollar": 5.0,
+      "cost_per_success": 0.19999999999999998,
+      "wall_clock_s_mean": 25.0,
+      "wall_clock_s_median": 25.0,
+      "ttfa_s_mean": 6.25,
+      "orchestration": {
+        "subagents_spawned": 2.5,
+        "max_depth": null,
+        "parallel_peak": null,
+        "tool_calls": 12.5,
+        "retries": null
+      },
+      "failure_breakdown": {
+        "ok": 3,
+        "wrong_output": 1
+      },
+      "orch_score": 53.75,
+      "rank": 1,
+      "on_pareto_frontier": true
+    },
+    {
+      "tool": "toolB",
+      "tool_version": "1.0",
+      "model_reported": "deepseek-chat",
+      "trials": 4,
+      "success_rate": 0.25,
+      "success_rate_stdev": 0.25,
+      "judge_mean": 1.75,
+      "cost_usd_mean": 0.015,
+      "cost_usd_total": 0.06,
+      "success_per_dollar": 16.666666666666668,
+      "cost_per_success": 0.06,
+      "wall_clock_s_mean": 9.5,
+      "wall_clock_s_median": 9.5,
+      "ttfa_s_mean": 2.375,
+      "orchestration": {
+        "subagents_spawned": 0.0,
+        "max_depth": null,
+        "parallel_peak": null,
+        "tool_calls": 3.5,
+        "retries": null
+      },
+      "failure_breakdown": {
+        "ok": 1,
+        "crashed": 1,
+        "timeout": 2
+      },
+      "orch_score": 46.25,
+      "rank": 2,
+      "on_pareto_frontier": true
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "t1",
+      "title": "t1",
+      "category": "unknown",
+      "difficulty": "unknown"
+    },
+    {
+      "task_id": "t2",
+      "title": "t2",
+      "category": "unknown",
+      "difficulty": "unknown"
+    }
+  ],
+  "matrix": [
+    {
+      "tool": "toolA",
+      "task_id": "t1",
+      "trials": 2,
+      "success_rate": 1.0,
+      "judge_mean": 4.5,
+      "cost_usd_mean": 0.11,
+      "wall_clock_s_mean": 21.0,
+      "failure_breakdown": {
+        "ok": 2
+      },
+      "sample_rationale": "looks fine"
+    },
+    {
+      "tool": "toolA",
+      "task_id": "t2",
+      "trials": 2,
+      "success_rate": 0.5,
+      "judge_mean": 3.0,
+      "cost_usd_mean": 0.19,
+      "wall_clock_s_mean": 29.0,
+      "failure_breakdown": {
+        "ok": 1,
+        "wrong_output": 1
+      },
+      "sample_rationale": "looks fine"
+    },
+    {
+      "tool": "toolB",
+      "task_id": "t1",
+      "trials": 2,
+      "success_rate": 0.5,
+      "judge_mean": 2.5,
+      "cost_usd_mean": 0.01,
+      "wall_clock_s_mean": 8.5,
+      "failure_breakdown": {
+        "ok": 1,
+        "crashed": 1
+      },
+      "sample_rationale": "looks fine"
+    },
+    {
+      "tool": "toolB",
+      "task_id": "t2",
+      "trials": 2,
+      "success_rate": 0.0,
+      "judge_mean": 1.0,
+      "cost_usd_mean": 0.02,
+      "wall_clock_s_mean": 10.5,
+      "failure_breakdown": {
+        "timeout": 2
+      },
+      "sample_rationale": "looks fine"
+    }
+  ]
+}
