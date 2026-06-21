@@ -1,6 +1,6 @@
 # orchcompare leaderboard — run `run-test-001`
 
-Generated: 2026-06-21T02:45:22.908795+00:00  ·  schema v1.0.0
+Generated: 2026-06-21T02:54:00.333457+00:00  ·  schema v1.0.0
 
 OrchScore weights (renormalized to sum 1): success=0.450, cost_efficiency=0.200, latency=0.150, orchestration=0.200.
 
